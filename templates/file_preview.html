@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Предпросмотр: {{ filename }}{% endblock %}
+{% block content %}
+<h2>📄 {{ filename }}</h2>
+<pre style="background: var(--card-bg); padding: 1rem; border-radius: 0.5rem; overflow-x: auto;">{{ content }}</pre>
+<a href="/files" class="btn">← Назад</a>
+{% endblock %}

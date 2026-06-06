@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Мои файлы{% endblock %}
+{% block content %}
+<h1>📁 Мои файлы</h1>
+
+<div class="upload-area" onclick="document.getElementById('fileInput').click()">
+    <p>📤 Нажмите или перетащите файлы для загрузки</p>
+</div>
+<form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+    <input type="file" name="file" id="fileInput" style="display:none" onchange="this.form.submit()">
+</form>
+
+<div class="search-bar">
+    <input type="text" id="searchInput" placeholder="🔍 Поиск по имени..." value="{{ search }}">
+    <button class="btn" onclick="doSearch()">Найти</button>
+</div>
+
+<div class="file-list">
+    {% for file in files %}
+    <div class="file-item">
+        <div class="file-info">
+            <span class="file-name">📄 {{ file.filename }}</span>
+            <span class="file-meta">ID: {{ file.id }}</span>
+        </div>
+        <div>
+            <a href="/download/{{ file.id }}" class="btn">📥 Скачать</a>
+            <a href="/file/{{ file.id }}" class="btn-outline btn">👁️ Предпросмотр</a>
+            <a href="/add_favorite/{{ file.id }}" class="btn-outline btn">⭐</a>
+            <a href="/delete/{{ file.id }}" class="btn-danger btn" onclick="return confirm('Удалить?')">🗑</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    function doSearch() {
+        const q = document.getElementById('searchInput').value;
+        window.location.href = `/files?q=${encodeURIComponent(q)}`;
+    }
+</script>
+{% endblock %}

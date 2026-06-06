@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Админ-панель</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👑 Админ-панель</h1>
+            <p>Управление файлами пользователей</p>
+        </div>
+        <div class="nav">
+            <a href="/files">📁 Мои файлы</a>
+            <a href="/admin" style="background: #667eea; color: white;">👑 Админ-панель</a>
+            <a href="/logout">🚪 Выйти</a>
+        </div>
+        <div class="content">
+            <h2>Все файлы пользователей</h2>
+            {% if files %}
+                <ul class="file-list">
+                {% for file in files %}
+                    <li class="file-item">
+                        <span class="file-name">👤 {{ file['username'] }}: 📄 {{ file['filename'] }}</span>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>📭 Файлов пока нет</p>
+            {% endif %}
+            <br>
+            <a href="/files" class="btn">← Вернуться</a>
+        </div>
+        <div class="footer">
+            <p>© 2024 Облачное хранилище</p>
+        </div>
+    </div>
+</body>
+</html>

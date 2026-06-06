@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Вход</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Вход в аккаунт</h1>
+            <p>Войдите в своё облачное хранилище</p>
+        </div>
+        <div class="nav">
+            <a href="/">🏠 Главная</a>
+            <a href="/register">📝 Регистрация</a>
+        </div>
+        <div class="content">
+            <form method="post">
+                <div class="form-group">
+                    <label>👤 Имя пользователя</label>
+                    <input type="text" name="username" required placeholder="Введите имя пользователя">
+                </div>
+                <div class="form-group">
+                    <label>🔒 Пароль</label>
+                    <input type="password" name="password" required placeholder="Введите пароль">
+                </div>
+                <button type="submit" class="btn">Войти</button>
+            </form>
+            <br>
+            <p>Нет аккаунта? <a href="/register">Зарегистрируйтесь</a></p>
+        </div>
+        <div class="footer">
+            <p>© 2024 Облачное хранилище</p>
+        </div>
+    </div>
+</body>
+</html>

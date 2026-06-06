@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Дашборд{% endblock %}
+{% block content %}
+<h1>📊 Дашборд</h1>
+<div class="grid">
+    <div class="card">
+        <h3>📁 Файлов</h3>
+        <p style="font-size: 2rem;">{{ stats.total_files }}</p>
+    </div>
+    <div class="card">
+        <h3>💾 Занято места</h3>
+        <p style="font-size: 2rem;">{{ stats.total_size }} MB</p>
+    </div>
+    <div class="card">
+        <h3>🔗 Общих папок</h3>
+        <p style="font-size: 2rem;">{{ stats.shared_folders }}</p>
+    </div>
+    <div class="card">
+        <h3>⭐ Избранных</h3>
+        <p style="font-size: 2rem;">{{ stats.favorites }}</p>
+    </div>
+</div>
+<div class="card">
+    <h3>Последние действия</h3>
+    <ul class="file-list">
+        {% for act in activities[:5] %}
+        <li>{{ act.created_at }} — {{ act.action }}: {{ act.details }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
